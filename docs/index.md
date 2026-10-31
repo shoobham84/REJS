@@ -12,10 +12,14 @@ MathJax = {
 Link to the original Jane Street [blog](https://blog.janestreet.com/can-you-reverse-engineer-an-asic/)
 
 # A short introduction 
-Hello! My name is Shubham, I am pursuing bachelors of technology in Computer Science at MAIT, Delhi, Batch 2025-2029.
+Hello! I am <a href="https://shoobham84.github.io">Shubham</a>, I am pursuing bachelors of technology in Computer Science at MAIT, Delhi, Batch 2025-2029.
 I like fiddling with hardware, software and everything that comes in between! 
 
 By the way, this is my first blog, my first capture the flag challenge, and also my first hardware related project. That's alot of firsts, haha
+
+ ###### PS: 
+Seems like janestreet <a href="assets/mail.jpeg">liked</a> this blog and so they sent me a neat <a href="assets/shirt.jpeg">gift</a>. ty jane street peeps!
+coming back to the blog...
 
 ---
 
