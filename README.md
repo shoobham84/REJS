@@ -32,7 +32,7 @@ cmake --build build --target solve
 
 If you want to run each stage step-by-step:
 #### 1. Extract Netlist from GDSII Layout
-Extracts physical polygons, bridges 33,323 vias using 3D spatial hashing & DSU, and emits `outputs/extracted_netlist.v`:
+Extracts physical polygons, bridges 33,323 vias using per-layer 2D spatial hashing & DSU, and emits `outputs/extracted_netlist.v`:
 ```bash
 python3 src/parseGDS.py
 ```

@@ -53,7 +53,7 @@ Before diving into the reverse engineering, let's clarify the key terms we will 
 
 * **Ports vs. Instance Pins:**
   * **Port:** The named input/output terminal on a cell's blueprint (e.g. inputs `A`, `B`, and output `Y` for an AND gate).
-  * **Instance Pin:** The actual microscopic metal contact point on Layer 67 (`li1`) of a specific instance where wires attach. There are **2'791 instance pins** across our 728 gates.
+  * **Instance Pin:** The actual microscopic metal contact point on Layer 67 (`li1`) of a specific instance where wires attach. There are **2,791 instance pins** mapped across our 728 gates (**2,767 signal ports** emitted in Verilog, excluding 12 `VGND` and 12 `VPWR` power pins).
 
 * **Metal Polygons vs. Interconnects (Vias):**
   * **Metal Polygons:** 2D horizontal metal shapes drawn on a single conductor layer (`li1`, `met1` ... `met5`). They act as horizontal hallways for electrons on that floor.
@@ -120,7 +120,7 @@ Mapping the layers from the skywater 130nm pdk, we get a table of the physical l
 
 | Logical Name | GDS Layer / Datatype | Material | Function in Puzzle Die |
 | :--- | :---: | :--- | :--- |
-| prBoundary | 235 / 4 | Boundary | Die perimeter ($200.00 \times 353.60\,\mu\text{m}$) |
+| prBoundary | 235 / 4 | Boundary | Die perimeter ($200.00 \times 300.00\,\mu\text{m}$; full top-cell bbox $200.00 \times 352.72\,\mu\text{m}$) |
 | li1 (drawing) | 67 / 20 | Titanium Nitride (TiN) | Standard cell boundary pins and local intra-cell wiring |
 | li1 (pin label) | 67 / 5 | Text Annotations | Gate port names (A, B, X, CLK, D, Q, etc.) |
 | mcon (cut) | 67 / 44 | Tungsten Plug | Via cuts connecting li1 ↔ met1 (19'764 cuts) |
@@ -261,7 +261,7 @@ For each standard cell instance identified:
    $$\text{net_id} = \text{get_net}(\text{offset}[(67, 20)] + \text{idx}(P_{\text{poly}}))$$
    $$\text{inst_pins}[(\text{instance_id}, \text{pin_name})] = \text{net_id}$$
 
-> 2'791 instance pins get mapped across all 728 logic cells.
+> 2,791 instance pins get mapped across all 728 logic cells (2,767 signal ports emitted in Verilog after filtering out 12 `VGND` and 12 `VPWR` power pins).
 
 ### Top-Level I/O Pad Extraction
 
@@ -620,6 +620,6 @@ $$\mathbf{(*\ TWO\ STARS\ *)}$$
 
 # Finale
 
-From raw geometric polygons in a GDSII stream file, to a 3D DSU spatial netlist, to dynamic Icarus Verilog waveform simulation, and finally to formal Z3 SAT cryptanalysis; we successfully reverse engineered the entire ASIC from the ground up
+From raw geometric polygons in a GDSII stream file, to a per-layer 2D spatial-hashed DSU netlist (resolved into 3D electrical nets across 5 via layers), to dynamic Icarus Verilog waveform simulation, and finally to formal Z3 SAT cryptanalysis; we successfully reverse engineered the entire ASIC from the ground up
 
 
