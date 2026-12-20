@@ -23,6 +23,16 @@ social:
     - "https://www.linkedin.com/in/shubham-nayak-46bba7379/"
     - "https://x.com/shoobam84"
 
+defaults:
+  - scope:
+      path: ""
+    values:
+      image:
+        path: "https://shoobham84.github.io/og-image.png"
+        width: 1200
+        height: 630
+        alt: "SHUBHAM(1) — Shubham Nayak, hardware-software co-design and systems engineer"
+
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
