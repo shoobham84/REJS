@@ -2,6 +2,40 @@ title: "Reverse Engineering Jane Street's ASIC"
 description: "From the GDS file to the hidden flag"
 theme: jekyll-theme-hacker
 markdown: kramdown
+url: "https://shoobham84.github.io"
+baseurl: "/REJS"
+lang: "en_US"
+
+author:
+  name: "Shubham Nayak"
+  url: "https://shoobham84.github.io/"
+  twitter: "shoobam84"
+
+twitter:
+  username: "shoobam84"
+  card: "summary_large_image"
+
+social:
+  name: "Shubham Nayak"
+  links:
+    - "https://shoobham84.github.io/"
+    - "https://github.com/shoobham84"
+    - "https://www.linkedin.com/in/shubham-nayak-46bba7379/"
+    - "https://x.com/shoobam84"
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image:
+        path: "https://shoobham84.github.io/og-image.png"
+        width: 1200
+        height: 630
+        alt: "SHUBHAM(1) — Shubham Nayak, hardware-software co-design and systems engineer"
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
 
 kramdown:
   math_engine: mathjax
